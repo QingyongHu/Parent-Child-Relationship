@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>我的友谊画像 · My Friendship Portrait</title>
+<meta name="description" content="PSY5120 Peer Relationships · 用 3 分钟，看看你和一位好朋友的友谊是什么形状。">
+<style>
+:root{
+  --paper:#F6F1E9;
+  --card:#FFFDF9;
+  --ink:#2A2730;
+  --soft:#6B6570;
+  --faint:#A49D97;
+  --line:#E7DFD4;
+  --accent:#3F6E8C;
+  --accent-soft:#E6EEF3;
+  --warn:#A5534B;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 48px}
+.hidden{display:none!important}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:700;letter-spacing:.01em}
+p{margin:10px 0}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--faint);font-weight:600;text-transform:uppercase}
+.en{color:var(--soft);font-size:13px;line-height:1.55}
+.muted{color:var(--soft)}
+button{font:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+.btn{
+  display:block;width:100%;padding:16px 18px;border-radius:14px;
+  background:var(--ink);color:#fff;font-size:16px;font-weight:600;
+  transition:transform .12s ease,opacity .2s;
+}
+.btn:active{transform:scale(.98)}
+.btn .en{color:#ffffffb0;display:block;font-size:12px;font-weight:500}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost .en{color:var(--soft)}
+.btn+.btn{margin-top:10px}
+
+/* ---------- Intro ---------- */
+#intro{min-height:calc(100vh - 76px);display:flex;flex-direction:column}
+.intro-hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+.intro-hero h1{font-size:40px;line-height:1.25;margin:18px 0 6px}
+.intro-hero .lead{font-size:17px;color:var(--soft);margin:18px 0 0}
+.intro-mark{width:64px;height:64px}
+.field{margin:26px 0 8px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.field label .en{font-weight:400}
+.field input{
+  width:100%;padding:14px 16px;font:inherit;font-size:16px;
+  border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);
+}
+.field input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.hint{font-size:12px;color:var(--faint);margin-top:6px}
+.privacy{font-size:12px;color:var(--faint);text-align:center;margin-top:14px;line-height:1.6}
+
+/* ---------- Quiz ---------- */
+.quiz-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.back{
+  width:40px;height:40px;border-radius:50%;background:transparent;
+  border:1px solid var(--line);color:var(--ink);font-size:18px;flex-shrink:0;
+}
+.back:disabled{opacity:.3}
+.track{flex:1;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--ink);border-radius:6px;transition:width .35s ease}
+.count{font-size:13px;color:var(--soft);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.q-section{font-size:12px;letter-spacing:.12em;color:var(--faint);margin:28px 0 0;min-height:18px}
+.q-box{min-height:150px;margin:6px 0 22px;animation:fadeUp .35s ease}
+.q-cn{font-family:var(--serif);font-size:25px;line-height:1.5;font-weight:700;margin:0}
+.q-en{font-size:14px;color:var(--soft);margin-top:10px}
+.opts{display:grid;gap:10px}
+.opt{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  padding:14px 16px;border-radius:14px;background:var(--card);
+  border:1px solid var(--line);color:var(--ink);transition:all .15s ease;
+}
+.opt .n{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;
+  align-items:center;justify-content:center;font-size:14px;font-weight:700;
+  background:var(--paper);color:var(--soft);
+}
+.opt .t{font-size:15px;font-weight:600;line-height:1.35}
+.opt .t small{display:block;font-weight:400;color:var(--soft);font-size:12px}
+.opt.sel{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt.sel .n{background:#ffffff26;color:#fff}
+.opt.sel .t small{color:#ffffffb0}
+.opt.na{background:transparent;border-style:dashed}
+.opt.na.sel{background:var(--soft);border-color:var(--soft);border-style:solid}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- Loading ---------- */
+#loading{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pulse{width:72px;height:72px;margin-bottom:26px}
+.pulse circle{transform-origin:center;animation:breathe 1.6s ease-in-out infinite}
+.pulse circle:nth-child(2){animation-delay:.3s}
+@keyframes breathe{0%,100%{transform:scale(.85);opacity:.5}50%{transform:scale(1.05);opacity:1}}
+#loading-text{font-family:var(--serif);font-size:19px;transition:opacity .3s}
+
+/* ---------- Result ---------- */
+.hero{
+  background:var(--accent);color:#fff;border-radius:24px;
+  padding:30px 24px 26px;position:relative;overflow:hidden;
+  animation:fadeUp .6s ease;
+}
+.hero::after{
+  content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;
+  border-radius:50%;background:#ffffff14;
+}
+.hero .eyebrow{color:#ffffffa8}
+.hero .who{font-size:14px;color:#ffffffd0;margin-top:16px}
+.hero h1{font-size:42px;margin:4px 0 0;line-height:1.2}
+.hero .type-en{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#ffffffb8;margin-top:4px}
+.hero .tagline{font-family:var(--serif);font-size:19px;line-height:1.6;margin:22px 0 0;position:relative;z-index:1}
+.radar-wrap{background:#ffffff12;border-radius:16px;margin-top:22px;padding:8px 0 4px}
+.radar-wrap svg{display:block;width:100%;height:auto}
+
+.block{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px;margin-top:16px;animation:fadeUp .6s ease both}
+.block h2{font-size:21px;margin:4px 0 2px;line-height:1.4}
+.block .label{font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:700;text-transform:uppercase}
+.portrait{font-family:var(--serif);font-size:17px;line-height:1.95;margin:14px 0 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.duo>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px}
+.duo h3{font-size:15px;margin:0 0 6px}
+.duo p{font-size:14px;line-height:1.75;margin:0;color:var(--ink)}
+@media (max-width:420px){.duo{grid-template-columns:1fr}}
+
+.insight{padding:18px 0;border-top:1px solid var(--line)}
+.insight:first-of-type{border-top:0;padding-top:10px}
+.insight h3{font-size:17px;margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+.insight h3 .idx{font-family:var(--sans);font-size:12px;color:var(--accent);font-weight:700}
+.insight p{margin:0;font-size:15px;line-height:1.85}
+
+.dim{margin:16px 0}
+.dim-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.dim-name{font-size:14px;font-weight:600}
+.dim-name .en{font-weight:400;font-size:12px;margin-left:6px}
+.dim-level{font-size:13px;color:var(--soft);white-space:nowrap}
+.dim-level b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:8px;background:var(--paper);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px;background:var(--accent);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bar.neg i{background:var(--warn)}
+.divider{display:flex;align-items:center;gap:10px;margin:24px 0 4px;font-size:12px;color:var(--faint)}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.note{font-size:13px;color:var(--soft);background:var(--paper);border-radius:12px;padding:12px 14px;margin-top:16px;line-height:1.7}
+
+.science p{font-size:15px;line-height:1.85}
+.cite{font-size:12px;color:var(--faint);margin-top:8px}
+.action{background:var(--accent-soft);border-color:transparent}
+.action p{font-family:var(--serif);font-size:17px;line-height:1.9;margin:12px 0 0}
+.final{text-align:center;padding:34px 24px}
+.final .q{font-family:var(--serif);font-size:21px;line-height:1.7;margin:14px 0 8px}
+.care{border-left:3px solid var(--warn);font-size:14px}
+
+.types{margin-top:8px}
+.types summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.types summary::-webkit-details-marker{display:none}
+.types summary::after{content:"+";font-size:20px;color:var(--soft)}
+.types[open] summary::after{content:"–"}
+.type-item{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:flex-start}
+.type-item:first-of-type{margin-top:12px}
+.type-dot{width:12px;height:12px;border-radius:50%;margin-top:7px;flex-shrink:0}
+.type-item b{font-family:var(--serif);font-size:15px}
+.type-item span{display:block;font-size:13px;color:var(--soft);line-height:1.6}
+.type-item.me b::after{content:"  ← 你";font-family:var(--sans);font-size:12px;color:var(--accent);font-weight:600}
+
+.actions{margin-top:22px}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--faint);line-height:1.7}
+footer p{margin:6px 0}
+
+/* ---------- Share modal ---------- */
+.modal{position:fixed;inset:0;background:#1e1b22e6;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.modal img{max-width:100%;max-height:74vh;border-radius:16px;box-shadow:0 20px 60px #0006}
+.modal .tip{color:#fff;font-size:14px;margin:16px 0 12px;text-align:center}
+.modal .btn{max-width:320px}
+.modal .btn.ghost{color:#fff;border-color:#ffffff40}
+
+@media print{
+  body{background:#fff}
+  .actions,.types,.modal{display:none!important}
+  .block,.hero{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ================= INTRO ================= -->
+<section id="intro">
+  <div class="intro-hero">
+    <svg class="intro-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="24" cy="32" r="18" fill="#3F6E8C" opacity=".85"/>
+      <circle cx="40" cy="32" r="18" fill="#B5683A" opacity=".75"/>
+    </svg>
+    <div class="eyebrow" style="margin-top:22px">PSY5120 · Peer Relationships</div>
+    <h1>我的友谊画像</h1>
+    <div class="en" style="font-size:15px">My Friendship Portrait</div>
+    <p class="lead">
+      在心里想好一位朋友。<br>
+      接下来的 15 个问题，都关于你和 TA。<br>
+      大约 3 分钟。
+    </p>
+    <p class="en" style="margin-top:10px">
+      Think of one close friend. All 15 questions are about you and this person. About 3 minutes.
+    </p>
+
+    <div class="field">
+      <label for="nickname">给 TA 起个代号 <span class="en">· A nickname for your friend (optional)</span></label>
+      <input id="nickname" maxlength="8" autocomplete="off" placeholder="比如：阿柚、小 K，或者不填">
+      <div class="hint">只会出现在你自己的报告里。</div>
+    </div>
+  </div>
+
+  <div>
+    <button class="btn" id="start-btn">开始 <span class="en">Start</span></button>
+    <button class="btn ghost hidden" id="last-btn">查看上次的结果 <span class="en">See my last result</span></button>
+    <p class="privacy">
+      没有对错，凭第一感觉选就好。<br>
+      你的答案只保存在这台手机上，不会上传到任何地方。<br>
+      Your answers stay on this device and are never uploaded.
+    </p>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz" class="hidden">
+  <div class="quiz-top">
+    <button class="back" id="back-btn" aria-label="上一题 Back">←</button>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="count" id="count" aria-live="polite">1 / 15</div>
+  </div>
+  <div class="q-section" id="q-section"></div>
+  <div id="q-area"></div>
+</section>
+
+<!-- ================= LOADING ================= -->
+<section id="loading" class="hidden">
+  <svg class="pulse" viewBox="0 0 72 72" aria-hidden="true">
+    <circle cx="27" cy="36" r="20" fill="#3F6E8C" opacity=".8"/>
+    <circle cx="45" cy="36" r="20" fill="#B5683A" opacity=".7"/>
+  </svg>
+  <div id="loading-text">正在描绘你们的友谊……</div>
+  <div class="en" id="loading-en" style="margin-top:6px">Drawing your friendship portrait…</div>
+</section>
+
+<!-- ================= RESULT ================= -->
+<section id="result" class="hidden">
+  <div class="hero" id="hero"></div>
+  <div class="block">
+    <div class="label">Portrait · 画像</div>
+    <p class="portrait" id="portrait"></p>
+  </div>
+  <div class="duo" id="duo"></div>
+
+  <div class="block" id="insights-block">
+    <div class="label">What we noticed · 我们注意到</div>
+    <h2>你的回答里，藏着这些东西</h2>
+    <div id="insights"></div>
+  </div>
+
+  <div class="block">
+    <div class="label">Six Dimensions · 六个维度</div>
+    <h2>这段友谊的形状</h2>
+    <div id="dims"></div>
+    <div class="note">
+      <b>为什么"冲突"单独放？</b>友谊研究发现，积极和消极是两个<b>相对独立</b>的维度，而不是一条线的两端。
+      一段友谊可以同时很亲密、又常有摩擦。
+      <span class="en" style="display:block;margin-top:4px">Positive and negative features of friendship are relatively independent — not opposite ends of one scale.</span>
+    </div>
+  </div>
+
+  <div class="block science">
+    <div class="label">The Science · 心理学怎么说</div>
+    <div id="science"></div>
+  </div>
+
+  <div class="block action">
+    <div class="label">One Small Thing · 这周，试试看</div>
+    <p id="action"></p>
+  </div>
+
+  <div id="care"></div>
+
+  <div class="block final">
+    <div class="label">One Last Question · 最后一个问题</div>
+    <p class="q" id="final-q"></p>
+    <p class="muted" style="font-size:14px">也许，你可以把这个链接发给 TA。</p>
+    <p class="en">If your friend took this questionnaire, how do you think they would answer?</p>
+  </div>
+
+  <div class="block">
+    <details class="types">
+      <summary>看看其他 13 种友谊画像 <span class="en" style="font-weight:400">· All portraits</span></summary>
+      <div id="type-list"></div>
+    </details>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="share-btn">生成我的画像卡片 <span class="en">Save my portrait card</span></button>
+    <button class="btn ghost" id="restart-btn">换一位朋友，再测一次 <span class="en">Try with another friend</span></button>
+  </div>
+
+  <footer>
+    <p><b>关于这份问卷 · About</b></p>
+    <p>本问卷为 PSY5120 课堂活动自编，题目参考了 Parker &amp; Asher (1993) 友谊质量问卷 (FQQ) 的六个维度，并非原版量表，也未经信效度检验。"友谊画像"是帮助你反思的透镜，不是诊断。</p>
+    <p>A classroom reflection tool inspired by the six dimensions of the Friendship Quality Questionnaire. Not the original FQQ, not validated, and not diagnostic.</p>
+    <p>Parker, J. G., &amp; Asher, S. R. (1993). Friendship and friendship quality in middle childhood. <i>Developmental Psychology, 29</i>(4), 611–621.</p>
+  </footer>
+</section>
+
+</main>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-label="画像卡片">
+  <img id="card-img" alt="我的友谊画像卡片">
+  <div class="tip">长按图片保存或分享 · Long-press to save</div>
+  <a class="btn" id="dl-btn" download="my-friendship-portrait.png" style="text-align:center;text-decoration:none">下载图片 <span class="en">Download</span></a>
+  <button class="btn ghost" id="close-modal" style="margin-top:10px">关闭 <span class="en">Close</span></button>
+</div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   1. QUESTIONS
+   12 rated items (2 per FQQ dimension) + 3 context items
+   ========================================================= */
+const LIKERT = [
+  { v: 1, cn: "完全不符合", en: "Not at all true" },
+  { v: 2, cn: "不太符合",   en: "A little true" },
+  { v: 3, cn: "有点符合",   en: "Somewhat true" },
+  { v: 4, cn: "比较符合",   en: "Pretty true" },
+  { v: 5, cn: "非常符合",   en: "Really true" },
+  { v: "NA", cn: "说不清 / 不适用", en: "Not sure / Doesn't apply", na: true }
+];
+
+const QUESTIONS = [
+  { cn: "和{n}在一起的时候，我很开心。", en: "My friend and I have fun together." },
+  { cn: "{n}让我觉得，自己是重要的。", en: "My friend makes me feel that I matter." },
+  { cn: "遇到难事的时候，{n}会帮我。", en: "My friend helps me when I'm dealing with a problem." },
+  { cn: "我可以把真实的感受告诉{n}。", en: "I can tell my friend how I really feel." },
+  { cn: "意见不合的时候，我们能把话说开。", en: "When we disagree, we can talk it through." },
+  { cn: "我们经常吵架，或者闹别扭。", en: "My friend and I argue or fall out a lot." },
+  { cn: "我们喜欢一起做各种事情。", en: "We like doing things together." },
+  { cn: "{n}在乎我的感受。", en: "My friend cares about how I feel." },
+  { cn: "需要帮助的时候，我知道可以指望{n}。", en: "I can count on my friend when I need help." },
+  { cn: "有些不会跟别人说的事，我会跟{n}说。", en: "I tell my friend things I don't tell most other people." },
+  { cn: "闹矛盾之后，我们总能找到办法和好。", en: "After a fight, we find a way to make up." },
+  { cn: "{n}曾经让我失望，或者辜负过我的信任。", en: "My friend has let me down or broken my trust." },
+  { cn: "你们认识多久了？", en: "How long have you known each other?", section: "最后三个小问题 · A FEW MORE ABOUT YOU TWO",
+    options: [
+      { v: "lt1", cn: "不到 1 年", en: "Less than a year" },
+      { v: "1-3", cn: "1 – 3 年", en: "1–3 years" },
+      { v: "3-6", cn: "3 – 6 年", en: "3–6 years" },
+      { v: "6+",  cn: "6 年以上", en: "More than 6 years" }
+    ] },
+  { cn: "和一年前相比，你觉得你们……", en: "Compared with a year ago, the two of you feel…", hint: "认识不到一年的话，就和刚认识时比。",
+    section: "最后三个小问题 · A FEW MORE ABOUT YOU TWO",
+    options: [
+      { v: "closer",  cn: "更近了", en: "Closer" },
+      { v: "same",    cn: "差不多", en: "About the same" },
+      { v: "farther", cn: "更远了", en: "Further apart" }
+    ] },
+  { cn: "通常，是谁先联系对方？", en: "Who usually reaches out first?", section: "最后三个小问题 · A FEW MORE ABOUT YOU TWO",
+    options: [
+      { v: "me",    cn: "多半是我", en: "Usually me" },
+      { v: "equal", cn: "差不多",   en: "About equal" },
+      { v: "them",  cn: "多半是 TA", en: "Usually my friend" }
+    ] }
+];
+
+/* =========================================================
+   2. DIMENSIONS
+   ========================================================= */
+const DIMS = [
+  { key: "C", cn: "陪伴与共同活动", short: "陪伴", en: "Companionship", items: [0, 6] },
+  { key: "V", cn: "认可与关爱",     short: "被在乎", en: "Validation & Caring", items: [1, 7] },
+  { key: "H", cn: "帮助与支持",     short: "支持", en: "Help & Guidance", items: [2, 8] },
+  { key: "I", cn: "亲密交流",       short: "说心里话", en: "Intimate Exchange", items: [3, 9] },
+  { key: "R", cn: "冲突解决",       short: "和好", en: "Conflict Resolution", items: [4, 10] }
+];
+const NEG = { key: "B", cn: "冲突与失望", short: "摩擦", en: "Conflict & Betrayal", items: [5, 11] };
+
+/* =========================================================
+   3. FRIENDSHIP PORTRAITS (types)
+   {n} = friend's nickname (or "TA")
+   ========================================================= */
+const TYPES = {
+  harbor: {
+    cn: "港湾型", en: "Safe Harbor", color: "#3F6E8C",
+    tagline: "在{n}身边，你可以不用假装。",
+    portrait: "你们之间几乎每一面都是亮的：一起玩得来，难的时候靠得住，心里话说得出口，闹了别扭也能回来。这样的友谊不是天生就有的——它是很多个普通的日子里，你们一次又一次选择了彼此。",
+    gift: "一个可以放下防备的地方。心理学上把这叫做“安全基地”：正因为知道有人在，人才敢去冒险、去失败。",
+    blind: "太好的关系，有时会让人习惯性地“默认它一直在”。最容易被忽略的，往往是我们最确定不会离开的那个人。",
+    science: "心理学家 Harry Stack Sullivan 认为，人生中第一段真正亲密的友谊（他称为 chumship），是我们第一次学会“像在乎自己一样在乎另一个人”。一段好的友谊，也在悄悄塑造你成为什么样的人。",
+    cite: "Sullivan, H. S. (1953). The Interpersonal Theory of Psychiatry.",
+    action: "这周找一个不特别的时刻，告诉{n}一件 TA 为你做过、你一直记得的小事。不用郑重，一句“我突然想起……”就够了。"
+  },
+  confidant: {
+    cn: "知己型", en: "The Confidant", color: "#7A5C8E",
+    tagline: "有些话，你只想说给{n}听。",
+    portrait: "你们的友谊长在“说”里：你能把真实的感受交给{n}，而 TA 接住了，让你觉得自己被看见、被在乎。这种被理解的感觉，是很多人一直在找、却不一定找得到的东西。",
+    gift: "被理解。不是被同意，而是有人愿意真正弄明白你在想什么。",
+    blind: "知己之间的伤，往往比普通朋友更痛——因为你交出去的更多。记得：说得深，不代表永远想得一样。",
+    science: "Reis 和 Shaver 的“亲密过程模型”认为，亲密不来自“说了多少秘密”，而来自每一次分享之后，你是否感到对方理解你、认可你、在乎你。在你们之间，这个循环正在一次次发生。",
+    cite: "Reis, H. T., & Shaver, P. (1988). Intimacy as an interpersonal process.",
+    action: "下次{n}跟你说心事的时候，试着先不急着给建议，只问一句：“那你现在感觉怎么样？”"
+  },
+  anchor: {
+    cn: "靠山型", en: "The Anchor", color: "#4D6B4F",
+    tagline: "你知道，出事的时候可以找{n}。",
+    portrait: "也许你们不常把感情挂在嘴边，但你心里清楚：真遇到事，{n}会在。TA 的帮助里有一种不用说出口的在乎——你感受得到，自己是被看重的。",
+    gift: "一种底气。“相信有人会帮我”这件事本身，就能让人在压力面前站得更稳。",
+    blind: "靠山型的友谊里，常常一个人更多扮演“被依靠”的角色。也想一想：当{n}需要帮忙时，TA 会第一个想到你吗？",
+    science: "社会支持研究区分了“实际得到的帮助”和“感知到的支持”。很多研究发现，后者——相信需要时有人在——与心理健康的联系往往更稳定。",
+    cite: "Uchino, B. N. (2009). Perspectives on Psychological Science, 4(3), 236–255.",
+    action: "这周主动问{n}一句：“最近有没有什么我能帮上忙的？”让支持在你们之间双向流动起来。"
+  },
+  side: {
+    cn: "并肩型", en: "Side by Side", color: "#B5683A",
+    tagline: "不用多说什么，一起做事就很好。",
+    portrait: "你们的默契在行动里：一起玩、一起做事，需要的时候搭一把手。也许你们很少聊特别深的心事，但这不代表不亲——有些友谊本来就是肩并肩，而不是面对面。",
+    gift: "陪伴本身。一起经历过的时光，会慢慢变成一种只有你们俩懂的共同语言。",
+    blind: "当生活忙起来、共同的活动没了，并肩型的友谊最容易悄悄变淡。它需要“一起做点什么”来续上。",
+    science: "心理学家 Wright 曾用两个词描述友谊：肩并肩（side-by-side，一起做事）和面对面（face-to-face，交谈分享）。研究常发现男生之间平均更偏前者、女生之间更偏后者——但这只是平均趋势。两种方式都是亲密，只是语言不同。",
+    cite: "Wright, P. H. (1982). Sex Roles, 8(1), 1–20.",
+    action: "约{n}做一件你们以前常做、但最近很久没做的事。"
+  },
+  listener: {
+    cn: "树洞型", en: "The Safe Space", color: "#5E6E8A",
+    tagline: "你把心里的话，放在{n}那里。",
+    portrait: "在你们的关系里，最鲜明的一点是：你可以对{n}说出真实的感受，甚至是不会告诉别人的事。这份信任本身就很珍贵——不是每个人身边，都有一个可以放心说话的地方。",
+    gift: "一个安全的出口。能把情绪说出来，本身就会让它轻一点。",
+    blind: "树洞是单向的吗？想一想，{n}也会把 TA 的心事交给你吗？亲密是在双向的分享里长大的。",
+    science: "社会渗透理论认为，关系是一层层“打开”的：从表面的话题，慢慢走到内心深处。推动它往下一层的，通常是相互的自我暴露——你说一点，TA 也说一点。",
+    cite: "Altman, I., & Taylor, D. A. (1973). Social Penetration.",
+    action: "这周试着问{n}一个你从没问过 TA 的问题，比如：“你最近在担心什么？”"
+  },
+  fun: {
+    cn: "玩伴型", en: "Good-Times Friend", color: "#C7822C",
+    tagline: "和{n}在一起，日子会变轻一点。",
+    portrait: "你们在一起的时候，是真的开心。这份快乐不需要理由，也不需要被“升华”——能有一个人让你笑出来，本身就是一件很好的事。",
+    gift: "轻松。一个好玩的朋友能帮你从压力里喘口气，这是一种常被低估的支持。",
+    blind: "快乐是很好的开始。但如果你难过的时候从没想到过{n}，也许你们之间还有一扇门没打开——当然，要不要打开，由你决定。",
+    science: "Hall 的研究估计，从认识到成为“好朋友”，大约需要一起度过 200 个小时以上。你们一起开心的每一刻，其实都在为这段友谊攒时间。",
+    cite: "Hall, J. A. (2019). Journal of Social and Personal Relationships, 36(4), 1278–1296.",
+    action: "下次遇到一件小小的烦心事，试着跟{n}说一说，看看会发生什么。"
+  },
+  storm: {
+    cn: "吵不散型", en: "Storm-Tested", color: "#2F6F6A",
+    tagline: "吵得起，也散不了。",
+    portrait: "你们会吵架，有时还不少。但每次吵完，你们总能找回彼此。这其实说明了一件事：你们敢在对方面前做真实的自己——而这段关系，经得起这份真实。",
+    gift: "被考验过的安全感。一段从没吵过的友谊，你不知道它能承受多少；而你们的，你知道。",
+    blind: "能和好很好，但也留意一下：你们是不是总在为同一件事吵？如果是，也许需要认真谈一次那个“老问题”。",
+    science: "一项关于同伴冲突的元分析发现：朋友之间同样会有冲突，但和非朋友相比，朋友更倾向于用协商来解决，冲突之后也更可能继续来往。冲突不是友谊的反面，处理冲突的方式才是关键。",
+    cite: "Laursen, B., Finkelstein, B. D., & Betts, N. T. (2001). Developmental Review, 21(4), 423–449.",
+    action: "回想一下你们上一次是怎么和好的。下一次和好的时候，试着对{n}说一句：“谢谢你没走。”"
+  },
+  pull: {
+    cn: "拉扯型", en: "Push and Pull", color: "#A5534B",
+    tagline: "很在乎，也很容易受伤。",
+    portrait: "你们之间的摩擦不少，而吵完之后，常常不太容易回到原来的样子。这可能让你觉得有点累。但你还是选了{n}来做这份问卷——说明这段关系，对你依然重要。",
+    gift: "一面镜子。最容易起波澜的关系，往往也最能让我们看见自己真正在意什么。",
+    blind: "没被修复的冲突不会消失，只会沉下去。开心的时刻，也不会自动抵消反复的受伤。",
+    science: "友谊研究发现，积极特征和消极特征是两个相对独立的维度，对人的影响也不同。一段关系可以同时很亲近、又很消耗——两者都是真的，都值得被认真对待。",
+    cite: "Berndt, T. J. (2002). Current Directions in Psychological Science, 11(1), 7–10.",
+    action: "下一次冲突之后，试着先说一句“我不想因为这件事失去你”，再去谈事情本身。",
+    care: true
+  },
+  bruised: {
+    cn: "有裂痕的亲近", en: "Close, but Bruised", color: "#8E5A6B",
+    tagline: "很亲近，也曾经被伤到。",
+    portrait: "这段友谊里有很多好的东西，而你也诚实地承认：{n}曾经让你失望过。这两件事可以同时成立。愿意承认伤口在那里，不是不珍惜这段关系，恰恰是在认真对待它。",
+    gift: "一段真实的关系。没有哪一段友谊是无瑕的，而你看见了它的全貌。",
+    blind: "越亲近的人，失望越重。如果那件事一直压在心里，它可能会悄悄改变你在这段关系里的样子。",
+    science: "关于宽恕的研究区分了两件事：宽恕，是你在心里放下怨恨；和解，是关系的恢复。你可以选择其中一个、两个都选，或者暂时都不选——这都是你的权利。",
+    cite: "McCullough, M. E., et al. (1998). Journal of Personality and Social Psychology, 75(6), 1586–1603.",
+    action: "问问自己：那件让你失望的事，{n}知道吗？如果不知道，你想让 TA 知道吗？",
+    care: true
+  },
+  careful: {
+    cn: "小心翼翼型", en: "Walking Carefully", color: "#6B6470",
+    tagline: "你还在这段关系里，但心里留了一道门。",
+    portrait: "你提到{n}曾辜负过你的信任，而这份失望似乎还影响着你们现在的相处。在一段让你不太确定的关系里保持清醒，不是冷漠，而是一种对自己的保护。",
+    gift: "对自己感受的诚实。能清楚地说出“我被伤到了”，是照顾好自己的第一步。",
+    blind: "有时我们会因为“认识很久了”或者“大家都是朋友”，而留在一段让自己一直难受的关系里。你值得被好好对待。",
+    science: "Parker 和 Asher 的经典研究发现，影响孤独感的不只是“有没有朋友”，还有友谊的质量。所以，一段关系让你感觉怎么样，本身就值得被认真对待。",
+    cite: "Parker, J. G., & Asher, S. R. (1993). Developmental Psychology, 29(4), 611–621.",
+    action: "找一个你信任的人——另一位朋友、家人，或学校的心理咨询中心——聊聊这段关系。说出来，往往会看得更清楚。",
+    care: true
+  },
+  drifting: {
+    cn: "渐行渐远型", en: "Drifting Apart", color: "#6E8796",
+    tagline: "不是谁做错了什么，只是路走得不一样了。",
+    portrait: "你感觉到，和{n}比以前远了一些。大多数友谊变淡，并不是因为一次争吵，而是因为换了学校、换了城市、换了生活的节奏。会觉得可惜，说明它曾经很好。",
+    gift: "你们一起走过的那一段。它是真的，也不会因为现在变淡而消失。",
+    blind: "很多变淡的友谊，其实只差一条消息。双方都以为“对方大概很忙吧”。",
+    science: "Roberts 和 Dunbar 追踪了刚离家上大学的年轻人，发现当见面和联系变少，友谊的情感亲密度也会随之下降——友谊是需要“维护”的。好消息是：这也意味着，联系本身就能让它回温。",
+    cite: "Roberts, S. G. B., & Dunbar, R. I. M. (2011). Personal Relationships, 18(3), 439–452.",
+    action: "给{n}发一条消息，不需要理由。比如：“刚刚看到一个东西，突然想到你了。”"
+  },
+  distant: {
+    cn: "若即若离型", en: "Close, but Not Quite", color: "#8A7F74",
+    tagline: "你想到了{n}，但你们之间，好像还隔着点什么。",
+    portrait: "你选了{n}来做这份问卷，但在大多数方面，你感受到的亲近并不多。也许这段友谊正处在一个安静期，也许它对你的意义在这份问卷之外。也可能，你其实在期待更多。",
+    gift: "一个提醒：你心里对友谊是有期待的。知道自己想要什么，是一段更好关系的起点。",
+    blind: "有时我们不说出期待，是怕对方给不了。但不说，对方可能永远都不知道。",
+    science: "Parker 和 Asher 发现，即使一个孩子在同伴群体中被接纳，如果缺少高质量的友谊，依然可能感到孤独。友谊的“质”，和“量”一样重要。",
+    cite: "Parker, J. G., & Asher, S. R. (1993). Developmental Psychology, 29(4), 611–621.",
+    action: "想一想：你最希望从{n}那里得到的是什么——陪伴、理解，还是帮助？然后为它迈出一小步。"
+  },
+  steady: {
+    cn: "细水长流型", en: "Steady Stream", color: "#4F7F86",
+    tagline: "不浓烈，但一直都在。",
+    portrait: "你们的友谊在每个方面都有一些，没有哪一面特别耀眼，也没有哪一面让你担心。它不像电影里的友谊那样轰轰烈烈，但很多长久的关系，正是这个样子。",
+    gift: "稳定。不需要时时确认，也不会轻易动摇。",
+    blind: "平稳的关系，有时会一直停在“还不错”。如果你想让它更近一步，可以挑一个你最想加深的方面，主动一点。",
+    science: "这份问卷的六个维度来自 Parker 和 Asher 的友谊质量研究。他们的一个重要观点是：友谊不是“好”或“不好”，而是在不同方面各有长短。没有一种标准答案式的好友谊。",
+    cite: "Parker, J. G., & Asher, S. R. (1993). Developmental Psychology, 29(4), 611–621.",
+    action: "看看上面你们最弱的那个维度。这周，为它多做一点点。"
+  }
+};
+const TYPE_ORDER = ["harbor","confidant","anchor","side","listener","fun","storm","pull","bruised","careful","drifting","distant","steady"];
+
+/* =========================================================
+   4. STATE + STORAGE
+   ========================================================= */
+const STORE_KEY = "psy5120-friendship-v2";
+let state = { name: "", answers: Array(QUESTIONS.length).fill(null), idx: 0, done: false };
+
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (s && Array.isArray(s.answers) && s.answers.length === QUESTIONS.length) return s;
+  } catch (e) {}
+  return null;
+}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const friend = () => state.name ? state.name : "TA";
+// Fill {n}; when a real nickname is used, wrap it in 「」 for readability in HTML.
+const fill = (t, html = true) => {
+  const n = state.name ? (html ? "「" + esc(state.name) + "」" : "「" + state.name + "」") : " TA ";
+  return t.replace(/\{n\}/g, n)
+    .replace(/^ TA /, "TA ")
+    .replace(/([“「（，。、！？；：]) TA /g, "$1TA ")
+    .replace(/ TA ([，。、！？；：”」）])/g, " TA$1")
+    .replace(/  +/g, " ");
+};
+
+function show(id) {
+  ["intro", "quiz", "loading", "result"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   5. QUIZ FLOW
+   ========================================================= */
+function renderQuestion() {
+  const i = state.idx, q = QUESTIONS[i];
+  const opts = q.options || LIKERT;
+  $("count").textContent = `${i + 1} / ${QUESTIONS.length}`;
+  $("fill").style.width = `${(i) / QUESTIONS.length * 100}%`;
+  $("q-section").textContent = q.section || "";
+  $("back-btn").disabled = false;
+
+  $("q-area").innerHTML = `
+    <div class="q-box" key="${i}">
+      <p class="q-cn">${fill(q.cn)}</p>
+      <div class="q-en">${esc(q.en)}</div>
+      ${q.hint ? `<div class="hint">${esc(q.hint)}</div>` : ""}
+    </div>
+    <div class="opts" role="radiogroup" aria-label="${esc(q.en)}">
+      ${opts.map(o => `
+        <button class="opt ${o.na ? "na" : ""} ${state.answers[i] === o.v ? "sel" : ""}"
+                role="radio" aria-checked="${state.answers[i] === o.v}" data-v="${o.v}">
+          ${q.options ? "" : `<span class="n">${o.na ? "?" : o.v}</span>`}
+          <span class="t">${o.cn}<small>${o.en}</small></span>
+        </button>`).join("")}
+    </div>`;
+}
+
+let advancing = false;
+$("q-area").addEventListener("click", e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || advancing) return;
+  const raw = btn.dataset.v;
+  const v = /^[1-5]$/.test(raw) ? Number(raw) : raw;
+  state.answers[state.idx] = v;
+  save();
+  document.querySelectorAll(".opt").forEach(b => {
+    const on = b === btn;
+    b.classList.toggle("sel", on);
+    b.setAttribute("aria-checked", on);
+  });
+  advancing = true;
+  setTimeout(() => {
+    advancing = false;
+    if (state.idx < QUESTIONS.length - 1) { state.idx++; save(); renderQuestion(); window.scrollTo(0, 0); }
+    else finish();
+  }, 280);
+});
+
+$("back-btn").addEventListener("click", () => {
+  if (state.idx === 0) { show("intro"); return; }
+  state.idx--; save(); renderQuestion();
+});
+
+$("start-btn").addEventListener("click", () => {
+  const name = $("nickname").value.trim().slice(0, 8);
+  state = { name, answers: Array(QUESTIONS.length).fill(null), idx: 0, done: false };
+  save();
+  show("quiz");
+  renderQuestion();
+});
+
+$("last-btn").addEventListener("click", () => { renderResult(); show("result"); });
+
+$("restart-btn").addEventListener("click", () => {
+  $("nickname").value = "";
+  state = { name: "", answers: Array(QUESTIONS.length).fill(null), idx: 0, done: false };
+  save();
+  $("last-btn").classList.add("hidden");
+  show("intro");
+});
+
+function finish() {
+  $("fill").style.width = "100%";
+  state.done = true; save();
+  show("loading");
+  const lines = [
+    ["正在描绘你们的友谊……", "Drawing your friendship portrait…"],
+    ["看看你们在哪里最靠近……", "Finding where you're closest…"],
+    ["快好了……", "Almost there…"]
+  ];
+  let k = 0;
+  const timer = setInterval(() => {
+    k++;
+    if (k < lines.length) { $("loading-text").textContent = lines[k][0]; $("loading-en").textContent = lines[k][1]; }
+  }, 700);
+  setTimeout(() => {
+    clearInterval(timer);
+    $("loading-text").textContent = lines[0][0]; $("loading-en").textContent = lines[0][1];
+    renderResult(); show("result");
+  }, 2100);
+}
+
+/* =========================================================
+   6. SCORING
+   ========================================================= */
+const num = v => (typeof v === "number" ? v : null);
+const mean = arr => { const a = arr.filter(v => v !== null); return a.length ? a.reduce((s, v) => s + v, 0) / a.length : null; };
+const ge = (x, t) => x !== null && x >= t;
+const lt = (x, t) => x !== null && x < t;
+
+function computeProfile(answers) {
+  const a = answers.map(num);
+  const s = {};
+  DIMS.forEach(d => { s[d.key] = mean(d.items.map(i => a[i])); });
+  const A = a[5], T = a[11];
+  const B = mean([A, T]);
+  const posVals = DIMS.map(d => s[d.key]).filter(v => v !== null);
+  const posMean = mean(posVals);
+  const highCount = posVals.filter(v => v >= 4).length;
+  return {
+    a, s, A, T, B, posMean, highCount,
+    len: answers[12], traj: answers[13], init: answers[14]
+  };
+}
+
+function pickType(p) {
+  const { s, A, T, B, posMean, highCount, traj } = p;
+  const pm = posMean === null ? 3 : posMean;
+  const conflictHigh = ge(A, 4) || ge(B, 3.5);
+  if (ge(T, 4) && pm >= 3.5) return "bruised";
+  if (ge(T, 4)) return "careful";
+  if (conflictHigh && ge(s.R, 4)) return "storm";
+  if (conflictHigh) return "pull";
+  if (traj === "farther" && pm < 4) return "drifting";
+  if (pm < 2.5) return "distant";
+  if (highCount >= 4 && !ge(B, 3)) return "harbor";
+  if (ge(s.I, 4) && ge(s.V, 4)) return "confidant";
+  if (ge(s.H, 4) && ge(s.V, 4)) return "anchor";
+  if (ge(s.C, 4) && ge(s.H, 4)) return "side";
+  if (ge(s.I, 4)) return "listener";
+  if (ge(s.C, 4)) return "fun";
+  if (ge(s.H, 4)) return "anchor";
+  return "steady";
+}
+
+/* =========================================================
+   7. INSIGHTS — combinations, item gaps, context
+   Each: [priority, title, text]. Top 4 are shown.
+   ========================================================= */
+function buildInsights(p, typeKey) {
+  const { a, s, A, T, B, posMean } = p;
+  const out = [];
+  const add = (pr, title, text) => out.push({ pr, title, text });
+
+  // --- Shape: brightest vs. quietest dimension
+  const ranked = DIMS.filter(d => s[d.key] !== null).sort((x, y) => s[y.key] - s[x.key]);
+  if (ranked.length >= 3) {
+    const top = ranked[0], low = ranked[ranked.length - 1];
+    if (s[top.key] - s[low.key] >= 1) {
+      add(50, "最亮的一面，和最安静的一面",
+        `在你描述的这段友谊里，最鲜明的是「${top.cn}」，相对最少的是「${low.cn}」。这不是缺点——每段友谊都有自己的形状。但如果你想让它更进一步，「${low.short}」也许就是那扇还没完全推开的门。`);
+    } else if (posMean !== null && posMean >= 4) {
+      add(45, "几乎每一面都很饱满",
+        "你在五个积极维度上的感受都很接近、也都不低。这样均衡的友谊并不常见——它说明{n}在你生活里不是只扮演一种角色。");
+    } else {
+      add(44, "均衡，但不浓烈",
+        "你在五个积极维度上的感受都差不多，没有特别突出的一面。这可能是一段稳定、各方面都“够用”的友谊；也可能意味着，你们还没找到最属于你们俩的那种连接方式。");
+    }
+  }
+
+  // --- Always available, lowest priority
+  add(30, "你第一个想到的人",
+    "当被要求“想一位好朋友”的时候，你想到的是{n}。这个第一反应本身，也许就说明了 TA 在你心里的位置。");
+
+  // --- Combinations
+  if (ge(s.I, 4) && lt(s.R, 3))
+    add(90, "说得出心里话，却不太会和好",
+      "你可以和{n}分享很深的东西，但闹别扭之后，你们不太容易回到原来的样子。这类友谊最脆弱的地方，往往不是争吵本身，而是争吵之后，谁都不先开口的那段沉默。");
+  if (ge(s.I, 4) && lt(s.V, 3))
+    add(85, "你打开了自己，但不总被接住",
+      "你愿意把心里话告诉{n}，却不总能感到被理解、被在乎。说出来之后没有被好好接住，那种落空感有时比不说还难受。也许值得让 TA 知道：你需要的不只是一个听众。");
+  if (ge(s.R, 4) && ge(A, 3))
+    add(80, "吵架，也是一种信任",
+      "你们会起摩擦，但也总能把话说开、重新和好。敢在一个人面前生气，说明你相信这段关系承受得住。");
+  if (posMean !== null && posMean >= 4 && ge(T, 3))
+    add(75, "好与痛，可以同时是真的",
+      "这段友谊有很多温暖的部分，也有让你受伤的时刻。你不需要把它简单归为“好朋友”或“不好的朋友”——两种感受都是真的，都值得被认真对待。");
+  if (ge(s.C, 4) && lt(s.I, 3))
+    add(70, "玩得到一起，心事说得少",
+      "你们在一起很开心，但很少谈到真正的感受。这没有对错——有些人更习惯用“一起做事”来表达亲近。只是，当你哪天真的很难过时，你会想到{n}吗？");
+  if (ge(s.H, 4) && lt(s.V, 3))
+    add(70, "帮忙，和在乎，不完全是一回事",
+      "{n}会帮你解决问题，但你不一定觉得自己被重视。有些人用“做事”表达关心，有些人需要听到“我在乎你”。你们的语言也许不太一样。");
+  if (ge(s.V, 4) && lt(s.I, 3))
+    add(65, "TA 在乎你，你却说得不多",
+      "你能感受到{n}的在乎，但你自己很少把真实的想法交给 TA。也许，TA 也在等一个更了解你的机会。");
+  if (ge(s.R, 4) && A !== null && A <= 2)
+    add(55, "还没被真正考验过？",
+      "你们很少吵架，也觉得自己能把分歧说开。这很好。也可以想一想：如果有一天，你们为一件真正重要的事意见不合，会怎么样？");
+
+  // --- Item-level gaps (≥ 2 scale points)
+  const gap = (i, j, pr, ifI, ifJ) => {
+    if (a[i] === null || a[j] === null || Math.abs(a[i] - a[j]) < 2) return;
+    add(pr, ...(a[i] > a[j] ? ifI : ifJ));
+  };
+  gap(0, 6, 55,
+    ["重要的是人，不是做什么", "比起一起做什么，你更在意的是和{n}在一起本身。哪怕什么都不做，有 TA 在就挺好。"],
+    ["一起做事，未必一起开心", "你们喜欢一起做各种事，但在一起的感觉未必总是很开心。共同的兴趣把你们连在一起，而相处本身也许还有空间。"]);
+  gap(1, 7, 60,
+    ["被重视，和被体贴", "你觉得自己在{n}心里是重要的，但 TA 不一定总能体察你的情绪。被重视和被体贴，是两种不同的在乎。"],
+    ["TA 关心你，但你不确定自己重要", "{n}在乎你的感受，但你不总觉得自己对 TA 很重要。也许值得想一想，这份“不确定”是从哪里来的。"]);
+  gap(2, 8, 62,
+    ["帮过你，但你不确定下一次", "{n}确实帮过你，可你不太确定下一次还能不能指望 TA。过去的帮助和对未来的信心，并不总是同步的。"],
+    ["相信 TA 在，本身就很有力量", "你相信需要时可以指望{n}，哪怕 TA 真正出手的机会并不多。研究发现，“相信有人在”的感觉本身，就是一种保护。"]);
+  gap(3, 9, 60,
+    ["说得出感受，留着一些秘密", "你可以和{n}说自己的感受，但有些更私密的事，你还留在心里。这很正常——每个人都需要一点只属于自己的空间。"],
+    ["说得出秘密，说不出难过", "你会把一些秘密告诉{n}，但说起自己的情绪，却没那么容易。讲“发生了什么”，往往比讲“我有多难过”要简单得多。"]);
+  gap(4, 10, 66,
+    ["道理讲通了，心还没回来", "你们能把道理讲清楚，但情绪上的和好要难一些。“问题解决了”和“我们又好了”，是两件不同的事。"],
+    ["和好得快，问题还在", "你们和好得很快，但分歧本身未必真的被说开。有些事被翻篇了，却没有被解决——它可能会在下一次换个样子回来。"]);
+  gap(5, 11, 72,
+    ["吵得多，但信任还在", "你们吵得不少，但{n}很少让你失望。吵架和失去信任是两回事——你们的争吵，更像两个真实的人在磨合。"],
+    ["没吵出来的失望", "你们很少吵架，但{n}曾经让你失望过。没有吵出来的失望，有时比吵出来的更难消化。"]);
+
+  // --- Context items
+  if (p.init === "me") {
+    if (posMean !== null && posMean < 3.5)
+      add(74, "一直是你在用力？",
+        "通常是你先联系{n}，而你在这段关系里感受到的回应并不算多。友谊需要两个人都出力。你的付出是真的，你的累也是真的。");
+    else
+      add(58, "你常常是先开口的那个",
+        "你说，通常是你先联系{n}。愿意主动，本身就是一种在乎。偶尔也可以留意一下：你是不是也希望，有时候是 TA 先来找你？");
+  }
+  if (p.init === "them")
+    add(57, "TA 常常先来找你",
+      "你说，通常是{n}先联系你。也许 TA 比你以为的更在乎这段友谊。下一次，换你先开口试试？");
+  if (p.traj === "closer")
+    add(56, "你们正在靠近",
+      "和一年前相比，你觉得你们更近了。是什么让你们靠近的？某一次一起经历的事，还是某个深夜的聊天？记住它。");
+  if (p.traj === "farther" && typeKey !== "drifting")
+    add(68, "你感觉到了距离",
+      "你觉得你们比一年前远了一些。距离不一定意味着结束，但它值得你想一想：这是你想要的变化吗？");
+  if (p.len === "6+")
+    add(42, "很久的老朋友",
+      "你们认识六年以上了。能陪你走过这么多变化的人并不多——你们都已经不是当初的样子，却还在彼此的生活里。");
+  if (p.len === "lt1")
+    add(42, "一段新的友谊",
+      "你们认识还不到一年，友谊还在生长。现在的样子，不是它最终的样子。");
+
+  return out.sort((x, y) => y.pr - x.pr).slice(0, 4);
+}
+
+function levelWord(v, negative) {
+  if (v === null) return "信息不足";
+  if (negative) return v >= 4 ? "较多" : v >= 3 ? "有一些" : v >= 2 ? "偶尔" : "很少";
+  return v >= 4.5 ? "非常鲜明" : v >= 4 ? "鲜明" : v >= 3 ? "有一些" : v >= 2 ? "偏少" : "很少";
+}
+
+/* =========================================================
+   8. RADAR (SVG on page)
+   ========================================================= */
+function radarPoints(cx, cy, r, vals) {
+  return vals.map((v, i) => {
+    const ang = -Math.PI / 2 + i * 2 * Math.PI / vals.length;
+    const rr = r * (v === null ? 0 : Math.max(0, v - 1) / 4);
+    return [cx + rr * Math.cos(ang), cy + rr * Math.sin(ang)];
+  });
+}
+function radarSVG(s) {
+  const W = 320, H = 260, cx = 160, cy = 136, r = 92;
+  const vals = DIMS.map(d => s[d.key]);
+  let g = "";
+  [1, 2, 3, 4].forEach(k => {
+    const pts = radarPoints(cx, cy, r, DIMS.map(() => 1 + k)).map(p => p.join(",")).join(" ");
+    g += `<polygon points="${pts}" fill="none" stroke="#ffffff" stroke-opacity="${k === 4 ? .5 : .2}" stroke-width="1"/>`;
+  });
+  radarPoints(cx, cy, r, DIMS.map(() => 5)).forEach(([x, y]) => {
+    g += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#ffffff" stroke-opacity=".2"/>`;
+  });
+  const pts = radarPoints(cx, cy, r, vals);
+  g += `<polygon points="${pts.map(p => p.join(",")).join(" ")}" fill="#ffffff" fill-opacity=".32" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>`;
+  pts.forEach(([x, y]) => { g += `<circle cx="${x}" cy="${y}" r="3.5" fill="#fff"/>`; });
+  radarPoints(cx, cy, r + 22, DIMS.map(() => 5)).forEach(([x, y], i) => {
+    const anchor = Math.abs(x - cx) < 4 ? "middle" : x > cx ? "start" : "end";
+    g += `<text x="${x}" y="${y + 4}" text-anchor="${anchor}" font-size="13" fill="#fff" fill-opacity=".92" font-family="-apple-system,PingFang SC,sans-serif">${DIMS[i].short}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="五个积极维度的雷达图">${g}</svg>`;
+}
+
+/* =========================================================
+   9. RENDER RESULT
+   ========================================================= */
+let current = null;
+
+function renderResult() {
+  const p = computeProfile(state.answers);
+  const typeKey = pickType(p);
+  const t = TYPES[typeKey];
+  current = { p, typeKey, t };
+  document.documentElement.style.setProperty("--accent", t.color);
+  document.documentElement.style.setProperty("--accent-soft", t.color + "1A");
+
+  const who = state.name ? `我和「${esc(state.name)}」的友谊是` : "我们的友谊是";
+  $("hero").innerHTML = `
+    <div class="eyebrow">PSY5120 · My Friendship Portrait</div>
+    <div class="who">${who}</div>
+    <h1>${t.cn}</h1>
+    <div class="type-en">${t.en}</div>
+    <p class="tagline">“${fill(t.tagline)}”</p>
+    <div class="radar-wrap">${radarSVG(p.s)}</div>`;
+
+  $("portrait").innerHTML = fill(t.portrait);
+  $("duo").innerHTML = `
+    <div><h3>这段友谊给你的</h3><div class="en" style="margin-bottom:6px">What it gives you</div><p>${fill(t.gift)}</p></div>
+    <div><h3>可能被忽略的</h3><div class="en" style="margin-bottom:6px">What's easy to miss</div><p>${fill(t.blind)}</p></div>`;
+
+  const ins = buildInsights(p, typeKey);
+  $("insights-block").classList.toggle("hidden", ins.length === 0);
+  $("insights").innerHTML = ins.map((x, i) => `
+    <div class="insight">
+      <h3><span class="idx">0${i + 1}</span>${fill(x.title)}</h3>
+      <p>${fill(x.text)}</p>
+    </div>`).join("");
+
+  const dimRow = (d, v, neg) => `
+    <div class="dim">
+      <div class="dim-head">
+        <div class="dim-name">${d.cn}<span class="en">${d.en}</span></div>
+        <div class="dim-level">${levelWord(v, neg)}${v === null ? "" : ` · <b>${v.toFixed(1)}</b>`}</div>
+      </div>
+      <div class="bar ${neg ? "neg" : ""}"><i data-w="${v === null ? 0 : (v / 5 * 100)}"></i></div>
+    </div>`;
+  $("dims").innerHTML =
+    DIMS.map(d => dimRow(d, p.s[d.key], false)).join("") +
+    `<div class="divider">消极特征 · Negative feature</div>` +
+    dimRow(NEG, p.B, true);
+  requestAnimationFrame(() => setTimeout(() => {
+    document.querySelectorAll(".bar i").forEach(el => { el.style.width = el.dataset.w + "%"; });
+  }, 80));
+
+  $("science").innerHTML = `<p>${fill(t.science)}</p><div class="cite">${esc(t.cite)}</div>`;
+  $("action").innerHTML = fill(t.action);
+  $("final-q").innerHTML = fill("如果{n}也来做这份问卷，<br>你猜 TA 会怎么回答？<br>你们的答案会一样吗？");
+
+  $("care").innerHTML = (t.care || ge(p.T, 4)) ? `
+    <div class="block care">
+      <p style="margin:0">如果这段关系常常让你感到受伤、不安，或者不被尊重——这不是你太敏感。可以找一位信任的人聊聊，也可以联系学校的心理咨询中心。</p>
+      <p class="en" style="margin:6px 0 0">If this friendship often leaves you hurt or unsafe, it's worth talking to someone you trust or to campus counseling services.</p>
+    </div>` : "";
+
+  $("type-list").innerHTML = TYPE_ORDER.map(k => {
+    const x = TYPES[k];
+    return `<div class="type-item ${k === typeKey ? "me" : ""}">
+      <i class="type-dot" style="background:${x.color}"></i>
+      <div><b>${x.cn}</b> <span class="en" style="display:inline">${x.en}</span>
+      <span>${fill(x.tagline).replace(/「[^」]*」/g, "TA").replace(/\s+/g, " ")}</span></div>
+    </div>`;
+  }).join("");
+}
+
+/* =========================================================
+   10. SHARE CARD (canvas → PNG, long-press friendly)
+   ========================================================= */
+function wrapText(ctx, text, maxW) {
+  const lines = []; let line = "";
+  for (const ch of text) {
+    if (ch === "\n") { lines.push(line); line = ""; continue; }
+    const test = line + ch;
+    if (ctx.measureText(test).width > maxW && line) {
+      // keep closing punctuation on the same line
+      if (/[，。、！？；：”」）]/.test(ch)) { lines.push(test); line = ""; continue; }
+      lines.push(line); line = ch;
+    } else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawCard() {
+  const { p, t } = current;
+  const W = 1080, H = 1500, S = 2;
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  const SERIF = '"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif';
+  const SANS = '-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+
+  // Background
+  ctx.fillStyle = t.color; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(255,255,255,.08)";
+  ctx.beginPath(); ctx.arc(W - 80, 120, 300, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(60, H - 160, 220, 0, Math.PI * 2); ctx.fill();
+
+  const pad = 90;
+  ctx.fillStyle = "rgba(255,255,255,.7)";
+  ctx.font = `600 28px ${SANS}`;
+  ctx.fillText("PSY5120 · MY FRIENDSHIP PORTRAIT", pad, 130);
+
+  ctx.fillStyle = "rgba(255,255,255,.88)";
+  ctx.font = `400 38px ${SANS}`;
+  const who = state.name ? `我和「${state.name}」的友谊是` : "我们的友谊是";
+  ctx.fillText(who, pad, 250);
+
+  ctx.fillStyle = "#fff";
+  ctx.font = `700 ${t.cn.length > 5 ? 112 : 132}px ${SERIF}`;
+  ctx.fillText(t.cn, pad - 4, 400);
+
+  ctx.fillStyle = "rgba(255,255,255,.75)";
+  ctx.font = `600 30px ${SANS}`;
+  ctx.fillText(t.en.toUpperCase().split("").join(String.fromCharCode(8202)), pad, 460);
+
+  // Tagline
+  ctx.fillStyle = "#fff";
+  ctx.font = `400 46px ${SERIF}`;
+  const tag = "“" + fill(t.tagline, false) + "”";
+  let y = 570;
+  wrapText(ctx, tag, W - pad * 2).forEach(l => { ctx.fillText(l, pad, y); y += 70; });
+
+  // Radar
+  const cx = W / 2, cy = Math.max(y + 300, 1000), r = 230;
+  const vals = DIMS.map(d => p.s[d.key]);
+  ctx.lineWidth = 2;
+  [1, 2, 3, 4].forEach(k => {
+    const pts = radarPoints(cx, cy, r, DIMS.map(() => 1 + k));
+    ctx.strokeStyle = `rgba(255,255,255,${k === 4 ? .5 : .2})`;
+    ctx.beginPath(); pts.forEach(([x, yy], i) => i ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy)); ctx.closePath(); ctx.stroke();
+  });
+  ctx.strokeStyle = "rgba(255,255,255,.2)";
+  radarPoints(cx, cy, r, DIMS.map(() => 5)).forEach(([x, yy]) => { ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, yy); ctx.stroke(); });
+  const pts = radarPoints(cx, cy, r, vals);
+  ctx.fillStyle = "rgba(255,255,255,.32)"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 5; ctx.lineJoin = "round";
+  ctx.beginPath(); pts.forEach(([x, yy], i) => i ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy)); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#fff";
+  pts.forEach(([x, yy]) => { ctx.beginPath(); ctx.arc(x, yy, 9, 0, Math.PI * 2); ctx.fill(); });
+  ctx.font = `500 34px ${SANS}`; ctx.fillStyle = "rgba(255,255,255,.95)";
+  radarPoints(cx, cy, r + 54, DIMS.map(() => 5)).forEach(([x, yy], i) => {
+    ctx.textAlign = Math.abs(x - cx) < 4 ? "center" : x > cx ? "left" : "right";
+    ctx.fillText(DIMS[i].short, x, yy + 12);
+  });
+  ctx.textAlign = "left";
+
+  // Footer
+  ctx.fillStyle = "rgba(255,255,255,.25)";
+  ctx.fillRect(pad, H - 170, W - pad * 2, 2);
+  ctx.fillStyle = "rgba(255,255,255,.85)";
+  ctx.font = `500 30px ${SANS}`;
+  ctx.fillText("Peer Relationships · 同伴关系", pad, H - 105);
+  ctx.fillStyle = "rgba(255,255,255,.6)";
+  ctx.font = `400 26px ${SANS}`;
+  ctx.fillText("你的朋友，是什么形状？", pad, H - 62);
+  ctx.textAlign = "right";
+  ctx.fillText(location.host || "", W - pad, H - 62);
+  ctx.textAlign = "left";
+
+  return c.toDataURL("image/png");
+}
+
+$("share-btn").addEventListener("click", () => {
+  const url = drawCard();
+  $("card-img").src = url;
+  $("dl-btn").href = url;
+  $("modal").classList.remove("hidden");
+});
+$("close-modal").addEventListener("click", () => $("modal").classList.add("hidden"));
+$("modal").addEventListener("click", e => { if (e.target.id === "modal") $("modal").classList.add("hidden"); });
+
+/* =========================================================
+   11. INIT
+   ========================================================= */
+(function init() {
+  const saved = load();
+  if (saved) {
+    state = saved;
+    if (saved.name) $("nickname").value = saved.name;
+    if (saved.done && saved.answers.every(v => v !== null)) $("last-btn").classList.remove("hidden");
+  }
+  show("intro");
+})();
+</script>
+</body>
+</html>
